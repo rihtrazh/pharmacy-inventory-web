@@ -1,0 +1,44 @@
+# Git
+.git
+.gitignore
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local test artifacts
+.coverage
+htmlcov/
+.mdlp-simulator.sqlite3*
+
+frontend/.env*
+frontend/node_modules/
+frontend/.next*/
+frontend/test-results/
+frontend/playwright-report/
+frontend/tsconfig.tsbuildinfo
+demo/.env.generated
+demo/generated/
+frontend/artifacts/
+*.docx
+*.pdf
+*.md
+frontend/docs/screenshots/
+frontend/next-env.d.ts
+apteka-images*.tar

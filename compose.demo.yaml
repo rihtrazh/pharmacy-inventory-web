@@ -1,0 +1,65 @@
+name: vkr-apteka-demo
+x-environment: &environment
+  DEMO_MODE: "${VKR_DEMO_MODE:-1}"
+  DATABASE_URL: postgresql+asyncpg://demo:${DEMO_DB_PASSWORD:?Use demo/Start.cmd}@demo-db:5432/pharmacy_demo
+  SESSION_SECRET: ${DEMO_SESSION_SECRET:?Use demo/Start.cmd}
+  MDLP_API_KEY: ${DEMO_MDLP_KEY:?Use demo/Start.cmd}
+  EVOTOR_API_KEY: ${DEMO_EVOTOR_KEY:?Use demo/Start.cmd}
+  APP_ORIGIN: http://localhost:${VKR_WEB_PORT:-3300}
+  MDLP_SIMULATOR_URL: http://demo-mdlp:8001
+  MDLP_SIMULATOR_DB: /app/simulator-data/attempts.sqlite3
+  WAREHOUSE_API_URL: http://demo-api:8000
+services:
+  demo-db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: ${DEMO_DB_PASSWORD:?Use demo/Start.cmd}
+      POSTGRES_DB: pharmacy_demo
+    volumes: [demo_db:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U demo -d pharmacy_demo"]
+      interval: 3s
+      retries: 30
+  demo-api:
+    image: vkr-apteka-api:1.2
+    build: {context: ., dockerfile: demo/Dockerfile}
+    environment: *environment
+    command: [sh, -c, "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+    depends_on:
+      demo-db: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/openapi.json')"]
+      interval: 3s
+      retries: 30
+      start_period: 30s
+  demo-mdlp:
+    image: vkr-apteka-api:1.2
+    environment: *environment
+    volumes: [demo_mdlp:/app/simulator-data]
+    command: [uvicorn, "simulators.mdlp:app", --host, 0.0.0.0, --port, "8001"]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/openapi.json')"]
+      interval: 3s
+      retries: 30
+  demo-web:
+    image: vkr-apteka-web:1.2
+    build: {context: ., dockerfile: frontend/Dockerfile}
+    ports: ["127.0.0.1:${VKR_WEB_PORT:-3300}:3000"]
+    depends_on:
+      demo-api: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/login').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      retries: 30
+      start_period: 30s
+  demo-tools:
+    image: vkr-apteka-api:1.2
+    environment: *environment
+    profiles: [tools]
+    volumes: [demo_state:/app/demo-state, demo_mdlp:/app/simulator-data]
+    entrypoint: [python, -m, demo.runner]
+volumes:
+  demo_db:
+  demo_state:
+  demo_mdlp:

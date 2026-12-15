@@ -1,0 +1,1227 @@
+.shell {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  min-height: 100dvh;
+  overflow-wrap: anywhere;
+}
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-right: 1px solid var(--border);
+  padding: 28px 16px 16px;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: auto;
+  gap: 32px;
+}
+.brand,
+.account,
+.sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand {
+  font-size: 17px;
+  letter-spacing: -0.04em;
+  padding: 0 6px;
+}
+.mark {
+  color: var(--accent);
+  height: 36px;
+  width: 36px;
+  flex-shrink: 0;
+}
+.sidebar nav {
+  display: grid;
+  gap: 4px;
+}
+.sidebar nav small {
+  color: #667785;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  font-size: 11px;
+  margin: 24px 12px 6px;
+}
+.sidebar a {
+  min-height: 46px;
+  color: #425363;
+  padding: 10px 12px;
+  font-size: 14px;
+  border-radius: 9px;
+}
+.sidebar nav a svg {
+  color: #657887;
+  width: 20px;
+  height: 20px;
+}
+.sidebar a:hover,
+.tabs a:hover {
+  background: #f4f7f8;
+  text-decoration: none;
+}
+.sidebar a[aria-current] {
+  background: var(--tint);
+  color: var(--accent-deep);
+  font-weight: 620;
+}
+.sidebar a[aria-current] svg {
+  color: var(--accent);
+}
+.account {
+  border-top: 1px solid var(--border);
+  padding: 18px 0 0;
+  margin-top: auto;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 560;
+}
+.account small {
+  display: block;
+  font-weight: 430;
+  font-size: 12px;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #edf1f5;
+  color: #485769;
+}
+.account button,
+.menu {
+  border-color: transparent;
+  color: var(--secondary);
+  margin-left: auto;
+}
+.menu {
+  display: none;
+}
+.main {
+  min-width: 0;
+  width: 100%;
+  max-width: 1536px;
+  margin: 0 auto;
+  padding: 32px clamp(24px, 3vw, 48px) max(40px, env(safe-area-inset-bottom));
+}
+.main > * + * {
+  margin-top: 20px;
+}
+.main > a:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--secondary);
+  min-height: 32px;
+}
+.main > a:first-child::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 0 1.5px 1.5px;
+  transform: rotate(45deg);
+}
+.main :is(section, fieldset, form, details, dialog) > * + * {
+  margin-top: 14px;
+}
+
+.main :is(section, fieldset, form, dialog, details) > button:has(+ button) {
+  margin-inline-end: 8px;
+}
+.main :is(section, fieldset, form, dialog, details) > *:first-child {
+  margin-top: 0;
+}
+.main :is(section, fieldset, details) > h4 {
+  margin-top: 20px;
+}
+.main :is(section, fieldset, form, dialog, details) > p + p {
+  margin-top: 6px;
+}
+.main :is(section, fieldset, form, dialog, details) > summary {
+  margin-top: 0;
+}
+.main :is(section, fieldset, form, dialog, details) > summary + * {
+  margin-top: 4px;
+}
+.main :is(h1, h2, h3) + p {
+  margin-top: 8px;
+}
+.main :is(.notice, [role="alert"], .error) {
+  margin-block: 14px;
+}
+.main :is(.pageHeader, .actions, .toolbar, .pager, .tabs, .docInfo),
+.toolbar,
+.actions,
+.searchBar,
+.filters,
+.pager,
+.pageHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pageHeader,
+.dialog .toolbar,
+.pager {
+  justify-content: space-between;
+}
+.main .docInfo {
+  gap: 12px;
+  margin-top: 12px;
+}
+.docInfo h2 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 17px;
+}
+.main .docInfo p {
+  margin: 0;
+}
+.main .audit {
+  margin-top: 2px;
+}
+.audit summary {
+  color: var(--secondary);
+  font-weight: 480;
+}
+.main .tabs {
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+.tabs a {
+  padding: 10px 12px;
+  min-height: 44px;
+  color: var(--secondary);
+  font-size: 14px;
+  border-bottom: 2px solid transparent;
+}
+.tabs a[aria-current] {
+  color: var(--accent);
+  border-bottom-color: currentColor;
+  font-weight: 620;
+}
+.actions > a,
+.newDoc summary,
+.primary {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: white;
+  border: 1px solid #c8d4db;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--text);
+  text-decoration: none;
+}
+.actions > a:hover,
+.newDoc summary:hover {
+  border-color: #9cafb9;
+}
+.actions .primary,
+.main .primary {
+  color: white;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.main .primary:hover:not(:disabled) {
+  background: var(--accent-deep);
+}
+.newDoc {
+  position: relative;
+}
+.newDoc[open] summary {
+  margin: 0;
+}
+.newDoc summary::-webkit-details-marker {
+  display: none;
+}
+.main .newDoc nav {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  top: 100%;
+  display: grid;
+  background: #fff;
+  box-shadow: 0 10px 36px #162c4224;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  padding: 6px;
+  min-width: 220px;
+}
+.newDoc a {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  color: var(--text);
+  font-size: 14px;
+  min-height: 44px;
+  border-radius: 6px;
+}
+.newDoc a:hover {
+  background: var(--tint);
+  text-decoration: none;
+}
+.main .filters {
+  display: block;
+  margin: 24px 0 16px;
+}
+.main .filters + span[role="status"] {
+  display: block;
+  color: var(--secondary);
+  font-size: 14px;
+}
+.main span[role="status"]:empty {
+  display: none;
+}
+.searchBar {
+  gap: 12px;
+}
+.search {
+  position: relative;
+  flex: 1;
+  min-width: min(100%, 210px);
+}
+.search svg {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 14px;
+  color: var(--secondary);
+}
+.search input {
+  padding-left: 42px;
+}
+.searchBar button span {
+  background: var(--accent);
+  color: white;
+  min-width: 20px;
+  border-radius: 12px;
+}
+.searchBar button[aria-expanded="true"] {
+  border-color: var(--accent);
+  color: var(--accent-deep);
+  background: var(--tint);
+}
+.grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+}
+.filters .grid {
+  padding: 18px;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 12px;
+  align-items: end;
+}
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.field label {
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 520;
+  color: #374958;
+}
+.field:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 12px;
+}
+.field:has(input[type="checkbox"]) label {
+  padding-block: 10px;
+  cursor: pointer;
+}
+.field input[type="checkbox"] {
+  order: -1;
+}
+.main > .field {
+  max-width: 520px;
+}
+.form,
+.panel,
+.receiptLine,
+.main > form:not(:has(.receiptLine)) {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  background: white;
+  min-width: 0;
+}
+.form {
+  display: grid;
+  gap: 16px;
+}
+.panel,
+.main > form:not(:has(.receiptLine)) {
+  max-width: 760px;
+}
+.main > .panel > * + * {
+  margin-top: 16px;
+}
+.main .receiptFieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.main .receiptLine {
+  margin-block: 16px;
+}
+.main .receiptLine:first-child {
+  margin-top: 0;
+}
+.main .receiptLine h3 {
+  margin-top: 0;
+}
+.main .receiptLine .receiptLine {
+  border-radius: 8px;
+  padding: 16px;
+}
+.receiptLine :is(.receiptFieldset, section) {
+  min-width: 0;
+}
+.main .receiptLine details {
+  border-top: 1px solid var(--border);
+  padding-top: 6px;
+}
+.main .receiptLine .grid {
+  align-items: end;
+}
+.main .receiptLine .grid > p {
+  margin: 0;
+  align-self: center;
+}
+.main .receiptLine .grid button {
+  justify-self: start;
+}
+.main .receiptLine > p button {
+  margin: 4px 0;
+}
+.main .error,
+.error {
+  background: #fff1ef;
+  color: #902417;
+  padding: 14px 16px;
+  border: 1px solid #f0c4bd;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.main p[role="alert"] {
+  color: var(--danger);
+  font-weight: 500;
+}
+.main p[role="status"]:not(:empty),
+.notice {
+  color: var(--accent-deep);
+  font-size: 14px;
+}
+.muted {
+  color: var(--secondary);
+}
+.main dialog.dialog {
+  margin: auto;
+  overscroll-behavior: contain;
+}
+.dialog {
+  width: min(640px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  border: 0;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 16px 64px #162c4236;
+  color: var(--text);
+}
+.dialog::backdrop {
+  background: #17283169;
+}
+.dialog .form {
+  padding: 0;
+  border: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+}
+.dialog .form > * {
+  margin: 0;
+}
+.dialog .form > :not(.field),
+.dialog .form > .field:first-of-type,
+.dialog .form > .field:has(input[type="password"]) {
+  grid-column: 1/-1;
+}
+.main .dialog .toolbar {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.login {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.login form {
+  width: min(100%, 412px);
+  gap: 20px;
+  padding: 36px;
+  box-shadow: 0 12px 40px #173a4a08;
+}
+.login header {
+  text-align: center;
+}
+.login h1 {
+  font-size: 24px;
+  margin: 12px 0 4px;
+}
+.login .mark {
+  width: 48px;
+  height: 48px;
+}
+.login button[type="submit"] {
+  margin-top: 4px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+  background: #edf1f5;
+  color: #465567;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 550;
+  padding: 4px 8px;
+  line-height: 1.4;
+}
+.badge svg {
+  width: 15px;
+  height: 15px;
+}
+.badge[data-tone="positive"] {
+  background: #e5f5ee;
+  color: #12654e;
+}
+.badge[data-tone="warning"] {
+  background: #fff3d9;
+  color: #87530d;
+}
+.badge[data-tone="negative"] {
+  background: #fff0ee;
+  color: #a52c21;
+}
+.table {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+}
+.table td,
+.table th {
+  padding: 14px 18px;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.table th {
+  background: #f0f4f6;
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 550;
+  padding-block: 12px;
+}
+.table th:first-child {
+  border-top-left-radius: 11px;
+}
+.table th:last-child {
+  border-top-right-radius: 11px;
+}
+.table td {
+  border-top: 1px solid #e6ebef;
+  font-variant-numeric: tabular-nums;
+}
+.table tbody tr:hover {
+  background: #f8fbfb;
+}
+.table td:first-child {
+  font-weight: 540;
+}
+.table td p {
+  font-size: inherit;
+}
+.table td p + p {
+  margin-top: 4px;
+}
+.table td:first-child a {
+  color: var(--accent-deep);
+}
+.table td:first-child a:hover {
+  color: var(--accent);
+}
+.table
+  :is(
+    [data-label="На складе"],
+    [data-label="Доступно"],
+    [data-label="Количество"],
+    [data-label="Норма"],
+    [data-label="Пополнить"],
+    [data-label="Изменение"]
+  ) {
+  text-align: right;
+}
+.table td:has(.product) {
+  width: 60%;
+  padding-block: 7px;
+}
+.product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+}
+.product svg:first-child {
+  color: var(--accent);
+  background: #eff7f5;
+  border-radius: 8px;
+  padding: 7px;
+  width: 34px;
+  height: 34px;
+}
+.product svg:last-child {
+  width: 16px;
+  color: #82939d;
+}
+.available {
+  font-weight: 650;
+  color: var(--accent-deep);
+}
+.main .pager {
+  gap: 8px;
+  justify-content: flex-end;
+  font-size: 13px;
+  color: var(--secondary);
+}
+.pager span {
+  padding-inline: 8px;
+}
+.pager button {
+  padding-inline: 10px;
+}
+@media screen and (max-width: 1199px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  .sidebar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 24px;
+    position: static;
+    height: auto;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar nav {
+    grid-column: 1/-1;
+    grid-row: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sidebar nav small {
+    grid-column: 1/-1;
+    margin-top: 8px;
+  }
+  .account {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .menu {
+    display: inline-flex;
+    margin: 0;
+  }
+  .sidebar[data-open="false"] nav {
+    display: none;
+  }
+  .main {
+    padding: 24px;
+  }
+}
+@media screen and (max-width: 767px) {
+  .sidebar {
+    padding: 8px 14px;
+    gap: 6px;
+  }
+  .brand {
+    font-size: 15px;
+    gap: 8px;
+    padding: 0;
+  }
+  .mark {
+    width: 30px;
+    height: 30px;
+  }
+  .account {
+    gap: 4px;
+  }
+  .account .avatar {
+    display: none;
+  }
+  .account div {
+    font-size: 12px;
+    line-height: 1.35;
+    max-width: 116px;
+  }
+  .account small {
+    font-size: 11px;
+  }
+  .sidebar nav {
+    grid-template-columns: 1fr;
+  }
+  .sidebar nav a {
+    min-height: 44px;
+  }
+  .main {
+    padding: 20px 14px max(36px, env(safe-area-inset-bottom));
+  }
+  .main > * + * {
+    margin-top: 16px;
+  }
+  .main .pageHeader {
+    gap: 12px;
+  }
+  .main .actions {
+    gap: 8px;
+  }
+  .actions > a,
+  .newDoc summary {
+    padding-inline: 10px;
+  }
+  .main .newDoc nav {
+    left: 0;
+    right: auto;
+  }
+  .grid {
+    gap: 12px;
+  }
+  .main .filters {
+    margin: 16px 0;
+  }
+  .searchBar {
+    gap: 8px;
+  }
+  .filters .grid {
+    padding: 14px;
+  }
+  .table thead {
+    display: none;
+  }
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+  }
+  .table {
+    background: none;
+    border: 0;
+  }
+  .table tr {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: white;
+    padding: 14px;
+    min-width: 0;
+  }
+  .table tr + tr {
+    margin-top: 12px;
+  }
+  .table tr td[data-label] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+    align-items: start;
+    gap: 10px;
+    padding: 6px 0;
+    border: none;
+    text-align: left;
+    width: auto;
+  }
+  .table tr td::before {
+    content: attr(data-label);
+    font-size: 13px;
+    color: var(--secondary);
+    font-weight: 450;
+  }
+  .table tr td > * {
+    min-width: 0;
+    max-width: 100%;
+    justify-self: start;
+  }
+  .table tr td:first-child {
+    display: block;
+    font-size: 15px;
+    padding-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 6px;
+  }
+  .table td:first-child::before {
+    display: none;
+  }
+  .table tr:has(.product) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 16px;
+  }
+  .table tr:has(.product) td:first-child {
+    grid-column: 1/-1;
+  }
+  .table tr:has(.product) td:not(:first-child) {
+    display: block;
+    font-size: 17px;
+    padding: 0;
+  }
+  .table tr:has(.product) td:not(:first-child)::before {
+    display: block;
+  }
+  .product {
+    gap: 10px;
+    min-height: 44px;
+  }
+  .product svg:last-child {
+    margin-left: auto;
+  }
+  .main .pager {
+    justify-content: space-between;
+  }
+  .main .pager span {
+    padding: 0;
+  }
+  .pager button {
+    padding-inline: 8px;
+  }
+  .form,
+  .panel,
+  .receiptLine,
+  .dialog,
+  .main > form:not(:has(.receiptLine)) {
+    padding: 16px;
+  }
+  .dialog .form {
+    grid-template-columns: 1fr;
+  }
+  .login form {
+    padding: 24px;
+  }
+  .main .tabs {
+    gap: 4px;
+    margin-bottom: 16px;
+  }
+}
+@media screen and (max-width: 540px) {
+  .sidebar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 4px;
+    row-gap: 0;
+  }
+  .brand {
+    grid-row: 1;
+    grid-column: 2;
+    align-self: start;
+    margin-top: 3px;
+  }
+  .brand .mark {
+    display: none;
+  }
+  .account {
+    display: contents;
+  }
+  .account button {
+    grid-row: 1;
+    grid-column: 3;
+  }
+  .account div {
+    grid-row: 1;
+    grid-column: 2;
+    align-self: end;
+    margin-bottom: 1px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--secondary);
+    font-weight: 450;
+  }
+  .account small {
+    display: none;
+  }
+  .sidebar nav {
+    margin-top: 8px;
+  }
+  .searchBar .search {
+    min-width: 0;
+    flex-basis: 180px;
+  }
+  .searchBar:has(button span) .search {
+    flex-basis: 100%;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media print {
+  .shell {
+    display: block;
+    min-height: 0;
+  }
+  .sidebar {
+    display: none;
+  }
+  .main {
+    padding: 0;
+  }
+  .table {
+    border-radius: 0;
+  }
+  .table td,
+  .table th {
+    background: white;
+    color: black;
+  }
+}
+.main .totals {
+  font-size: 16px;
+  font-weight: 550;
+  margin-top: 12px;
+}
+.meta {
+  display: block;
+  color: var(--secondary);
+}
+.meta:empty {
+  display: none;
+}
+.restricted,
+.remove {
+  color: var(--danger);
+}
+.table small {
+  font-size: 13px;
+  font-weight: 480;
+}
+.copyCode,
+.expiryActions,
+.mapping,
+.exchangeStatus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.copyCode a {
+  min-width: 0;
+}
+.copyCode code {
+  font-size: 13px;
+}
+.copyCode button {
+  background: transparent;
+  color: var(--secondary);
+  border-color: transparent;
+}
+.rowActions {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.rowActions summary {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  cursor: pointer;
+}
+.rowActions[open] svg {
+  transform: rotate(180deg);
+}
+.rowActions a {
+  display: block;
+  padding: 10px 0;
+  min-height: 44px;
+}
+.main .table .rowActions > a {
+  margin-top: 0;
+}
+.expiryActions {
+  gap: 4px 12px;
+}
+.expiryActions strong {
+  width: 100%;
+  font-size: 13px;
+}
+.expiryActions a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.main .exchange {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 20px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.exchange h2 {
+  font-size: 16px;
+}
+.main .exchange .actions {
+  margin-top: 0;
+}
+.exchangeStatus {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--secondary);
+}
+.exchange details {
+  display: inline-block;
+  vertical-align: top;
+  max-width: 100%;
+  margin-right: 16px;
+}
+.exchange details[open] {
+  display: block;
+}
+.exchange summary {
+  font-size: 13px;
+}
+.main .secondary[type="submit"] {
+  background: white;
+  color: var(--text);
+  border-color: #c8d4db;
+}
+.main .secondary[type="submit"]:hover:not(:disabled) {
+  background: var(--background);
+  color: var(--text);
+}
+.mapping {
+  font-size: 13px;
+  color: var(--secondary);
+}
+.mapping button {
+  border-color: transparent;
+  padding-inline: 4px;
+  color: var(--accent);
+}
+.lotGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 12px;
+  align-items: end;
+}
+.main .scan {
+  margin-top: 0;
+}
+.scan summary {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.progress {
+  display: block;
+  height: 8px;
+  width: min(100%, 400px);
+  accent-color: var(--accent);
+  border: 0;
+}
+.main form.inlineForm {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 14px;
+  max-width: 980px;
+}
+.main form.inlineForm > * {
+  margin-top: 0;
+}
+.inlineForm .field {
+  flex: 1;
+  min-width: min(100%, 180px);
+}
+.main > section > form:has(.receiptFieldset) {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+.main > section[aria-label="Приёмка поступления"] > form:has(.receiptFieldset) {
+  background: none;
+  border: none;
+  padding: 0;
+}
+.main > section > form .receiptFieldset > .field {
+  max-width: 720px;
+}
+.main .receiptFieldset > .receiptLine > .field {
+  max-width: 600px;
+}
+.main > section[aria-label="Складская операция"] .receiptFieldset > .grid {
+  max-width: 720px;
+}
+@media screen and (min-width: 1024px) {
+  .table[data-wide="true"] th,
+  .table[data-wide="true"] td {
+    padding-inline: 12px;
+  }
+  .table td:has(.expiryActions) {
+    width: 28%;
+  }
+}
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+  .table th,
+  .table td {
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+}
+@media screen and (min-width: 768px) {
+  .table th,
+  .table td button,
+  .table .badge,
+  .table
+    td:is(
+      [data-label="Время"],
+      [data-label="Дата"],
+      [data-label="Дата расчёта"],
+      [data-label="Решение"]
+    ) {
+    overflow-wrap: break-word;
+  }
+  .table th[data-label="Код и статус"] {
+    width: 34%;
+  }
+  .table td:has(.rowActions) {
+    width: 198px;
+  }
+  .table td:has(.field) {
+    min-width: 125px;
+  }
+  .table td[data-label="Код"] {
+    min-width: 228px;
+  }
+  .table td[data-label="Серия / срок"] {
+    min-width: calc(10ch + 24px);
+  }
+  .table [data-label="Зона"],
+  .table th[data-label="Изменение"] {
+    white-space: nowrap;
+  }
+}
+@media screen and (max-width: 767px) {
+  .table tr td[data-label="Код и статус"],
+  .table tr td[data-label="Операции"],
+  .table tr td[data-label="Действия"],
+  .table tr td[data-label="Код"],
+  .table tr td[data-label="Коды"] {
+    display: block;
+  }
+  .table
+    td:is(
+      [data-label="Операции"],
+      [data-label="Действия"],
+      [data-label="Код и статус"]
+    )::before {
+    display: none;
+  }
+  .table td:is([data-label="Код"], [data-label="Коды"])::before {
+    display: block;
+  }
+  .copyCode {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .copyCode a {
+    min-width: 0;
+    flex: 1;
+  }
+  .rowActions {
+    width: 100%;
+  }
+  .rowActions summary {
+    justify-content: space-between;
+  }
+  .main .table tr td:last-child {
+    padding-bottom: 0;
+  }
+  .table td[data-label="Строка"]:first-child::before,
+  .table td[data-label="Партия"]:first-child:not(:has(a))::before {
+    display: inline;
+    content: attr(data-label) " № ";
+  }
+  .table td:not(:first-child) > :nth-child(n + 2) {
+    grid-column: 2;
+  }
+  .main .docInfo {
+    gap: 6px;
+  }
+  .main .actions a {
+    font-size: 13px;
+  }
+  .main .actions a svg {
+    width: 16px;
+  }
+  .main .pageHeader .actions > a {
+    padding-inline: 9px;
+  }
+  .main .exchange {
+    gap: 8px;
+  }
+  .main > section > form:has(.receiptFieldset) {
+    padding: 14px;
+  }
+  .main .exchange {
+    padding: 16px;
+  }
+  .main .lotGrid {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .lotGrid .field:first-child,
+  .lotGrid .field:nth-child(2) {
+    grid-column: 1/-1;
+  }
+  .main form.inlineForm {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

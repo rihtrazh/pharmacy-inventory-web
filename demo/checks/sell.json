@@ -1,0 +1,6 @@
+{
+  "id": "K-104",
+  "type": "SELL",
+  "occurred_at": "2026-10-15T11:20:00+03:00",
+  "lines": [{"product_code": "00017", "quantity": 5, "sgtins": []}]
+}

@@ -1,0 +1,45 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+!.env.test.example
+
+# Virtual environment
+.venv/
+
+# IDE
+.idea/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Test and lint caches
+.pytest_cache/
+.ruff_cache/
+.mdlp-simulator.sqlite3*
+
+# Web client
+frontend/node_modules/
+frontend/.next/
+frontend/.next-e2e/
+frontend/.next-check/
+frontend/tsconfig.tsbuildinfo
+frontend/playwright-report/
+frontend/test-results/
+
+demo/.env.generated
+demo/generated/
+frontend/.e2e-runtime.json
+
+# Local research material and generated output
+/*.docx
+/*.pdf
+/*_SPEC.md
+/IMPLEMENTATION_LOG.md
+/Архитектура_*.md
+/Модель_БД_*.md
+/frontend/artifacts/
+/frontend/docs/screenshots/
+/frontend/next-env.d.ts
+/apteka-images*.tar
